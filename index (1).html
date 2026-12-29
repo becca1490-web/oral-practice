@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五年級口說練習</title>
+<meta name="claude:search" content="A speaking practice page for Grade 5 English students. Students see a Chinese sentence and say it in English, with listen-and-repeat, first-letter hints, a challenge round and a mock oral test that draws one unit at random. Bright yellow flashcard style with a big red microphone button and star scores. Also called an oral exam drill or speaking flashcards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd84d,#17142b);--card:light-dark(#fff,#241f45);--ink:light-dark(#1d1a3a,#fff4cc);--soft:light-dark(#625e80,#bdb7e0);--red:light-dark(#e23b2e,#ff6a5a);--blue:light-dark(#2753d6,#8aa8ff);--onb:light-dark(#fff,#10102a);--ok:light-dark(#1f8a4c,#5fd48d);--line:light-dark(#ece0ad,#3a3363);--chip:light-dark(#fff3b8,#2e2858);--sh:light-dark(#e6b400,#0b0918)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 'Fredoka','Noto Sans TC',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:999px;min-height:48px;padding:0 20px;font-family:'Noto Sans TC','Fredoka',system-ui,sans-serif;font-weight:700}
+button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+button:disabled{opacity:.6;cursor:default}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:clamp(20px,4vw,40px) 0 8px}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+h1{font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:clamp(34px,6vw,56px);line-height:1.05;margin:0}
+.sub{font-family:'Noto Sans TC',sans-serif;font-size:clamp(18px,2.4vw,22px);font-weight:700;margin:8px 0 0}
+.deco{width:clamp(110px,16vw,170px);height:auto}
+.fs{background:transparent;border:3px solid var(--ink);font-size:16px;min-height:44px;margin-top:14px}
+.chips,.modes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{background:var(--chip);font-size:18px;font-family:'Fredoka','Noto Sans TC',sans-serif;font-weight:600}
+.chip.on{background:var(--ink);color:var(--bg)}
+.modes button{background:var(--card);font-size:clamp(18px,2.4vw,22px);min-height:56px;padding:0 24px;box-shadow:0 4px 0 var(--sh)}
+.modes button.on{background:var(--red);color:#fff}
+</style>
+<header>
+  <div class="wrap">
+    <div class="hd">
+      <div>
+        <h1>五年級口說練習</h1>
+        <p class="sub">第二次月考口試範圍・看中文，說英文！</p>
+        <button class="fs" id="fs">全螢幕投影</button>
+      </div>
+      <svg class="deco" viewBox="0 0 200 150" aria-hidden="true">
+        <path d="M20 8h96a16 16 0 0 1 16 16v44a16 16 0 0 1-16 16H58l-24 22 5-22H20A16 16 0 0 1 4 68V24A16 16 0 0 1 20 8z" fill="#e23b2e"/>
+        <text x="68" y="60" text-anchor="middle" font-size="36" font-weight="900" fill="#fff" font-family="Noto Sans TC,sans-serif">中文</text>
+        <path d="M98 58h84a14 14 0 0 1 14 14v38a14 14 0 0 1-14 14h-12l6 20-24-20H98a14 14 0 0 1-14-14V72a14 14 0 0 1 14-14z" fill="#2753d6"/>
+        <text x="140" y="104" text-anchor="middle" font-size="32" font-weight="700" fill="#fff" font-family="Fredoka,sans-serif">ABC</text>
+      </svg>
+    </div>
+    <nav class="modes" id="modes" aria-label="練習方式"></nav>
+    <div class="chips" id="units"></div>
+  </div>
+</header>
+
+<style>
+main{padding:28px 0 56px}
+.card{background:var(--card);border-radius:32px;padding:clamp(20px,4vw,44px);box-shadow:0 10px 0 var(--sh);position:relative}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:18px;color:var(--soft);font-weight:600}
+.tag{background:var(--chip);color:var(--ink);padding:4px 14px;border-radius:999px;font-family:'Fredoka','Noto Sans TC',sans-serif}
+.tip{font-family:'Noto Sans TC',sans-serif;font-size:clamp(18px,2.4vw,21px);color:var(--soft);margin:12px 0 0;font-weight:500}
+.zh{font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:clamp(36px,7vw,66px);line-height:1.2;margin:10px 0 14px}
+.en{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(30px,5vw,52px);line-height:1.25;color:var(--blue);min-height:1.3em;overflow-wrap:break-word}
+.hintx{letter-spacing:.1em}
+.ask{color:var(--soft);font-family:'Noto Sans TC',sans-serif;font-weight:700;font-size:.66em}
+.en .ok{color:var(--ok)}
+.en .miss{color:var(--red);text-decoration:underline wavy;text-underline-offset:8px;text-decoration-thickness:2px}
+.heard{font-size:clamp(19px,2.6vw,24px);color:var(--soft);min-height:1.5em;margin-top:8px}
+.stars{display:flex;gap:6px;margin-top:8px}
+.stars svg{width:52px;height:52px}
+.msg{font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:clamp(24px,3.6vw,34px);margin:6px 0}
+.said{font-size:19px;color:var(--soft);margin:4px 0}
+.yn{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.pt{font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:24px;margin:6px 0}
+.pt.g{color:var(--ok)}.pt.b{color:var(--red)}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:24px 0 10px}
+.mic{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--red);color:#fff;border-radius:40px;padding:18px 34px;font-size:clamp(20px,2.6vw,24px);min-width:min(100%,240px)}
+.mic svg{width:56px;height:56px}
+.mic.on{animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 55%,transparent)}100%{box-shadow:0 0 0 26px transparent}}
+.snd{background:var(--chip);font-size:19px;display:inline-flex;gap:8px;align-items:center;min-height:56px}
+.snd svg{width:28px;height:28px}
+.snd.sm{min-height:48px;padding:0 14px}
+.nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:14px}
+.go{background:var(--blue);color:var(--onb);font-size:20px;padding:0 28px;min-height:58px}
+.huge{font-size:30px;min-height:80px;padding:0 56px}
+.ghost{background:transparent;border:3px solid var(--line);font-size:19px}
+.status{font-size:15px;color:var(--soft);margin:18px 0 0;font-family:'Noto Sans TC',sans-serif}
+.dots{margin-top:40px}
+.dl{display:flex;flex-wrap:wrap;gap:10px}
+.dot{width:54px;height:54px;padding:0;border-radius:50%;background:var(--card);font-family:'Fredoka',sans-serif;font-size:19px;border:3px solid transparent}
+.dot.cur{border-color:var(--ink)}
+.dot.s1{background:light-dark(#ffe9ad,#4b3f1f)}
+.dot.s2{background:light-dark(#bfe8cf,#1f4a35)}
+.dot.s3{background:var(--ok);color:#fff}
+.total{font-family:'Noto Sans TC',sans-serif;font-weight:700;font-size:20px;margin:12px 0 0}
+.score{font-family:'Fredoka',sans-serif;font-size:clamp(60px,12vw,120px);font-weight:700;text-align:center;line-height:1.1;margin:10px 0}
+.score b{color:var(--red)}
+.score span{font-size:.4em}
+.rev{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.rev li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:22px;background:var(--chip)}
+.re{font-family:'Fredoka',sans-serif;font-size:clamp(20px,2.8vw,26px);font-weight:600}
+.rz{font-family:'Noto Sans TC',sans-serif;font-size:18px;color:var(--soft)}
+.mk svg{width:38px;height:38px;display:block}
+li.yes .mk{color:var(--ok)} li.nope .mk{color:var(--red)}
+footer{padding:0 0 40px;font-family:'Noto Sans TC',sans-serif;font-size:15px}
+.warn{background:light-dark(#fff0ee,#3a1f2a);border:3px solid var(--red);border-radius:22px;padding:14px 18px;margin-top:10px}
+.code{font-size:14px;color:var(--soft);margin:4px 0 0}
+</style>
+<main>
+  <div class="wrap">
+    <section id="stage" aria-live="polite"></section>
+    <div class="dots" id="dots"></div>
+  </div>
+</main>
+<footer><div class="wrap">句子來自五年級第二次月考口試範圍（Unit 3、Unit 4、Culture，共 18 句）。語音檢查：電腦請用 Chrome，iPad 請用 Safari，並允許使用麥克風。</div></footer>
+
+<script>
+{
+const DATA=[
+{k:'u3',items:[
+['Pass your sheets to the front.','把考卷傳到前面來。'],
+["Don't stare out the window.",'不要看窗戶外面。'],
+["What day is today? It's Sunday.",'今天星期幾？今天星期日。'],
+['Is it Monday today? Yes, it is.','今天星期一嗎？是的，是星期一。'],
+['A yellow coat is in the snow.','在雪中有件黃外套。'],
+['The zoo is closed today.','動物園今天關閉。']]},
+{k:'u4',items:[
+['Write down these words on your paper.','把這些字寫在你的紙上。'],
+['Come up and write your answer on the blackboard.','上來把答案寫在黑板上。'],
+["What's your favorite subject?",'你最喜歡什麼科目？'],
+["What's his favorite subject?",'他最喜歡什麼科目？'],
+['The juice is on the suit.','果汁放在西裝上。'],
+['How do you know that?','你怎麼知道的？']]},
+{k:'cu',items:[
+['Remember to write your name at the top of the sheet.','記得在考卷上方寫名字。'],
+['You may have a 10-minute break.','你們可以休息 10 分鐘。'],
+['Chinese New Year is coming.','農曆過年要到了！'],
+["Let's put up the spring couplets.",'我們來貼春聯吧！'],
+['They look yummy.','他們看起來很美味。'],
+['Red is everywhere.','到處都是紅色的。']]}];
+const UN={u3:'Unit 3',u4:'Unit 4',cu:'Culture'};
+const ALL=[];
+DATA.forEach(u=>u.items.forEach((it,i)=>ALL.push({id:u.k+'-'+(i+1),u:u.k,n:i+1,en:it[0],zh:it[1]})));
+const MODES=[['learn','跟我唸'],['hint','提示關'],['chal','挑戰關'],['exam','模擬口試']];
+const GUIDE={learn:'先聽發音，跟著唸，再按麥克風說說看。',hint:'看中文和每個字的第一個字母，說出整句英文。',chal:'只看中文，用英文說出來！'};
+const MSG=['再聽一次，跟著唸唸看！','不錯喔，再試一次會更好！','很好！差一點點就完美了！','太棒了！完全正確！'];
+const FIX={
+'not-allowed':'瀏覽器擋住了麥克風。請按網址列旁的設定（電腦 Chrome 是鎖頭圖示，iPad Safari 是「大小」圖示），把麥克風改成「允許」，再重新整理網頁。',
+'service-not-allowed':'iPad 請到「設定 → 一般 → 鍵盤」打開「啟用聽寫」，再回來重新整理網頁。電腦請改用 Chrome。',
+'audio-capture':'找不到麥克風。請確認麥克風或耳機有接好，也沒有被其他程式（例如視訊會議）佔用。',
+'network':'語音辨識要連到網路，可能是網路不穩或學校網路擋住了。請換個網路再試，或請老師協助。',
+'unsupported':'這個瀏覽器不支援語音辨識。電腦請用 Chrome，iPad 請用 Safari（iPad 上的 Chrome 不行）。',
+'def':'請確認已允許使用麥克風，電腦用 Chrome、iPad 用 Safari，再重新整理網頁。'};
+const IC={
+mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>',
+spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+no:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+const star=f=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="${f?'#ffc21a':'none'}" stroke="${f?'#d99a00':'currentColor'}" stroke-width="1.6" stroke-linejoin="round" opacity="${f?1:.35}"/></svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+let unit='all',mode='learn',idx=0,peeked=false,hintOn=false,result=null,note='';
+let exam={phase:'draw',u:null,order:[],i:0,sc:[],tr:[]};
+let prog={};
+try{prog=JSON.parse(localStorage.getItem('g5oral-v1')||'{}')||{}}catch(e){prog={}}
+const save=()=>{try{localStorage.setItem('g5oral-v1',JSON.stringify(prog))}catch(e){}};
+const list=()=>unit==='all'?ALL:ALL.filter(x=>x.u===unit);
+const cur=()=>mode==='exam'?ALL.find(x=>x.id===exam.order[exam.i]):list()[idx];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- checking (lenient for children's speech) ---------- */
+const EX={"what's":'what is',"it's":'it is',"don't":'do not',"let's":'let us',"that's":'that is',"i'm":'i am'};
+const NUM={ten:'10'};
+const NEAR={zoo:['zoe','sue','zu','zoom','soo'],suit:['soup','sweet','shoot','suite','soot','suits'],juice:['deuce','use','choose','juicy','goose','juices'],
+sheets:['seats','seat','sheep','she'],sheet:['seat','seats','sheets'],couplets:['couplet','couples','couple'],stare:['stair','star','stay','stairs','stared','stir'],
+coat:['code','goat','court','coats','cut','cot','co'],yummy:['yami','yumi','gummy','yummi','yum'],break:['brake'],write:['right','rite','ride','white','rights'],
+words:['word','world','worlds','wards'],snow:['no','slow','snowy'],know:['no','now'],his:['is','hes','hiss'],red:['read','rad','rat','ready'],front:['fun','fronts','friend'],
+sunday:['sundae','sundays'],monday:['mundy','mondays'],paper:['papers','pepper'],pass:['past','path','pas','pause'],these:['this','dis','the'],window:['windows','when'],
+closed:['close','clothes','clothed'],minute:['minutes','minit'],chinese:['china'],spring:['sprint','springs'],top:['tap','tops','talk'],put:['but','pot','puts'],
+year:['ear','yeah','years'],they:['day','there','dey'],may:['make','mae','me'],yellow:['hello','yelo'],look:['looks','luck','lock'],today:['to'],answer:['answers'],
+favorite:['favorites','favour'],subject:['subjects'],remember:['remembered'],everywhere:['every'],blackboard:['board','black']};
+function norm(s){
+  s=String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/favourite/g,'favorite').replace(/black ?board/g,'blackboard').replace(/every ?where/g,'everywhere').replace(/\bto day\b/g,'today').replace(/-/g,' ').replace(/[^a-z0-9' ]/g,' ');
+  const o=[];
+  s.split(/\s+/).forEach(w=>{
+    w=w.replace(/^'+|'+$/g,'');
+    if(!w)return;
+    if(NUM[w])w=NUM[w];
+    if(EX[w])o.push(...EX[w].split(' '));else o.push(w.replace(/'/g,''));
+  });
+  return o;
+}
+function pkey(w){
+  w=w.replace(/wh/g,'w').replace(/ph/g,'f').replace(/ck/g,'k').replace(/sh|ch/g,'s').replace(/th/g,'t').replace(/c(?=[eiy])/g,'s').replace(/[cq]/g,'k').replace(/d/g,'t').replace(/b/g,'p').replace(/z/g,'s').replace(/v/g,'f').replace(/x/g,'ks');
+  return w[0]+w.slice(1).replace(/[aeiouyhw]/g,'').replace(/(.)\1+/g,'$1');
+}
+function lev(a,b){
+  const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}
+  return p[n];
+}
+const stem=w=>w.length>3?w.replace(/(es|s|ed)$/,''):w;
+function eq(t,s){
+  if(t===s||stem(t)===stem(s))return true;
+  if((NEAR[t]||[]).includes(s))return true;
+  if(t.length>=4&&s.length>=3){
+    const a=pkey(t),b=pkey(s);
+    if(a===b)return true;
+    if(a.length>=3&&lev(a,b)<=1&&lev(t,s)<=2)return true;
+  }
+  return false;
+}
+function hits(T,heard){
+  const S=norm(heard),n=T.length,m=S.length;
+  const L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=eq(T[i],S[j])?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const h=new Array(n).fill(false);let i=0,j=0;
+  while(i<n&&j<m){if(eq(T[i],S[j])){h[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+  return h;
+}
+const KEY={'u3-3':'sunday','u3-4':'monday','u4-3':'your','u4-4':'his'};
+function grade(en,cands,id){
+  const words=en.split(' '),T=[],own=[];
+  words.forEach((w,i)=>norm(w).forEach(t=>{T.push(t);own.push(i)}));
+  const hit=new Array(T.length).fill(false);let best='',bestN=-1;
+  cands.forEach(c=>{if(!c)return;const h=hits(T,c),k=h.filter(Boolean).length;if(k>bestN){bestN=k;best=c}h.forEach((x,q)=>{if(x)hit[q]=true})});
+  const ok=words.map(()=>true);hit.forEach((h,q)=>{if(!h)ok[own[q]]=false});
+  const r=T.length?hit.filter(Boolean).length/T.length:0;
+  let stars=r>=.9?3:r>=.7?2:r>=.4?1:0;
+  const k=KEY[id];
+  if(k){const q=T.indexOf(k);if(q>=0&&!hit[q])stars=Math.min(stars,1)}
+  return {r,ok,heard:best,stars};
+}
+const hint=en=>en.split(' ').map(w=>{let first=true;return [...w].map(c=>{if(/[A-Za-z]/.test(c)){if(first){first=false;return c}return '_'}return c}).join('')}).join(' ');
+
+/* ---------- speaking out ---------- */
+let T=null;
+const pickVoice=()=>{try{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));return vs.find(v=>/Google|Samantha|Aria|Jenny|Natural/.test(v.name))||vs[0]||null}catch(e){return null}};
+try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>{})}catch(e){}
+function say(t,r){
+  let hasVoices=false;
+  try{hasVoices='speechSynthesis' in window&&speechSynthesis.getVoices().length>0}catch(e){}
+  if(hasVoices||!T){
+    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r;const v=pickVoice();if(v)u.voice=v;speechSynthesis.speak(u);return}catch(e){}
+  }
+  if(T)T.speak(t,{language:'en',rate:Math.max(.7,r)}).catch(()=>{});
+}
+
+/* ---------- listening ---------- */
+let D=null,rec=null,listening=false,noMic=false,micErr='',finalT='',partial='',alts=[],st=0;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const examFinal=()=>exam.sc[exam.i]===1||(exam.tr[exam.i]||0)>=2;
+function showHeard(){const e=$('heard');if(e)e.textContent=listening&&(finalT||partial)?'我聽到：'+(finalT+' '+partial).trim():''}
+function setMic(){
+  const b=$('mic'),l=$('micl');if(!b||!l)return;
+  b.classList.toggle('on',listening);
+  l.textContent=noMic?'再試一次麥克風':listening?'我在聽…說完再按一下':(mode==='exam'&&result?'再說一次（最後 1 次）':result?'再說一次':'按我說英文');
+}
+function setStatus(){const e=$('status');if(e)e.textContent='按紅色麥克風說英文，電腦會幫你檢查。電腦請用 Chrome，iPad 請用 Safari。'}
+function refreshFb(){const e=$('fb');if(e)e.innerHTML=fbHTML()}
+function arm(ms){clearTimeout(st);st=setTimeout(()=>{if(listening&&D)D.stop().catch(()=>{})},ms)}
+function micFail(code){noMic=true;micErr=code||'';listening=false;clearTimeout(st);render()}
+function stopListen(){
+  clearTimeout(st);
+  if(!listening)return;
+  listening=false;
+  if(D)D.stop().catch(()=>{});
+  else if(rec){rec.onend=null;try{rec.stop()}catch(e){}}
+}
+function micClick(){
+  if(listening){
+    clearTimeout(st);
+    if(D)D.stop().catch(()=>{});else if(rec){try{rec.stop()}catch(e){}}
+    return;
+  }
+  const wasNoMic=noMic;
+  noMic=false;micErr='';finalT='';partial='';alts=[];note='';
+  if(wasNoMic)refreshFb();
+  if(D){
+    listening=true;
+    D.start().catch(e=>{
+      listening=false;clearTimeout(st);
+      const c=String((e&&(e.code||e.reason||e.message))||e);
+      if(c.includes('not_granted')){micFail('not-allowed');return}
+      note='麥克風沒有打開，再按一次試試看。';setMic();refreshFb();
+    });
+    setMic();showHeard();arm(8000);
+    return;
+  }
+  if(!SR){micFail('unsupported');return}
+  try{
+    rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=false;
+    rec.onresult=ev=>{
+      const fin=[],p=[];
+      for(const r of ev.results){if(r.isFinal)fin.push(r);else p.push(r[0].transcript)}
+      partial=p.join(' ');
+      if(fin.length){
+        const m=Math.max(...fin.map(r=>r.length));alts=[];
+        for(let j=0;j<m;j++)alts.push(fin.map(r=>(r[Math.min(j,r.length-1)]||{}).transcript||'').join(' ').trim());
+        finalT=alts[0]||'';
+      }
+      showHeard();
+    };
+    rec.onerror=ev=>{if(/not-allowed|service-not-allowed|audio-capture|network|language-not-supported/.test(ev.error)){noMic=true;micErr=ev.error}};
+    rec.onend=()=>{const was=listening;listening=false;setMic();if(noMic){render();return}if(was)finish()};
+    rec.start();listening=true;setMic();
+  }catch(e){micFail('')}
+}
+function finish(){
+  const heard=(finalT+' '+partial).trim();
+  showHeard();
+  if(!heard){note='沒聽到聲音耶，靠近麥克風一點，大聲說說看！';setMic();refreshFb();return}
+  const it=cur(),cands=[...new Set([heard,...alts].filter(Boolean))];
+  const g=grade(it.en,cands,it.id);
+  if(mode==='exam'){
+    const i=exam.i;
+    exam.tr[i]=(exam.tr[i]||0)+1;
+    exam.sc[i]=Math.max(exam.sc[i]||0,g.stars>=2?1:0);
+    result=g;render();return;
+  }
+  let cap=3;g.why='';g.peek=false;
+  if(peeked&&mode!=='learn'){cap=0;g.peek=true;g.why='看過答案再唸，這次不算星星。按「下一句」繼續挑戰！'}
+  else if(mode==='chal'&&hintOn){cap=2;g.why='有用到提示，這題最多 2 顆星。'}
+  g.got=Math.min(g.stars,cap);
+  prog[mode]=prog[mode]||{};prog[mode][it.id]=Math.max(prog[mode][it.id]||0,g.got);save();
+  if(mode==='chal'&&g.stars<3)hintOn=true;
+  result=g;render();
+}
+(async()=>{try{T=await (window.claude?.use?.('tts')??null)}catch(e){T=null}})();
+(async()=>{
+  try{D=await (window.claude?.use?.('dictation')??null)}catch(e){D=null}
+  if(!D)return;
+  D.onPartial(({text})=>{partial=text||'';showHeard();if(partial)arm(2200)});
+  D.onFinal(({text})=>{if(text)finalT+=(finalT?' ':'')+text;partial='';showHeard();arm(1500)});
+  D.onState(({state})=>{if(state==='idle'&&listening){listening=false;clearTimeout(st);setMic();finish()}});
+})();
+
+/* ---------- rendering ---------- */
+function colored(w,full){return w.map((x,i)=>result.ok[i]?`<span class="ok">${esc(x)}</span>`:`<span class="miss">${esc(full?x:hint(x))}</span>`).join(' ')}
+function enHTML(it){
+  const w=it.en.split(' ');
+  if(mode==='exam'){
+    if(examFinal())return result&&result.ok?colored(w,true):esc(it.en);
+    return `<span class="ask">${result?'再說一次！':'用英文說說看！'}</span>`;
+  }
+  if(result&&result.ok)return colored(w,mode==='learn'||peeked||result.stars===3);
+  if(mode==='learn'||peeked)return esc(it.en);
+  if(mode==='hint'||hintOn)return `<span class="hintx">${esc(hint(it.en))}</span>`;
+  return '<span class="ask">用英文說說看！</span>';
+}
+function fbHTML(){
+  if(noMic)return `<div class="warn"><p class="msg">麥克風沒有開啟，這次不能計分</p><p class="said">${FIX[micErr]||FIX.def}</p>${micErr?`<p class="code">錯誤代碼：${esc(micErr)}</p>`:''}</div>`;
+  let h='';
+  if(mode==='exam'){
+    if(result&&result.heard)h+=`<p class="said">我聽到：${esc(result.heard)}</p>`;
+    if(examFinal()){const s=exam.sc[exam.i];h+=`<p class="pt ${s?'g':'b'}">${s?'答對了！這題 +1 分':'這題 0 分，聽聽看正確答案'}</p>`}
+    else if(result)h+='<p class="msg">好像沒聽清楚，再說一次！（最後 1 次機會）</p>';
+    else if(note)h+=`<p class="msg">${note}</p>`;
+    return h;
+  }
+  if(result){
+    h+=`<div class="stars">${[0,1,2].map(k=>star(k<result.got)).join('')}</div>`;
+    h+=result.peek?`<p class="msg">${result.why}</p>`:`<p class="msg">${MSG[result.got]}</p>${result.why?`<p class="said">${result.why}</p>`:''}`;
+    if(result.heard)h+=`<p class="said">我聽到：${esc(result.heard)}</p>`;
+    if(result.stars<3)h+='<p class="said">紅色的字是漏掉或電腦沒聽清楚的地方，再說一次試試看。</p>';
+  }else if(note)h+=`<p class="msg">${note}</p>`;
+  return h;
+}
+const sndBtns=()=>`<button class="snd" id="say">${IC.spk} 聽發音</button><button class="snd" id="slow">${IC.spk} 慢慢唸</button>`;
+const micBtn=()=>`<button class="mic" id="mic">${IC.mic}<span id="micl"></span></button>`;
+function renderCard(){
+  const L=list();if(idx>=L.length)idx=0;
+  const it=L[idx],perfect=!!result&&result.stars===3;
+  const showListen=mode==='learn'||mode==='hint'||peeked||perfect;
+  let extra='';
+  if(!peeked&&!perfect){
+    if(mode==='chal')extra=(hintOn?'':'<button id="hintb" class="ghost">給我提示</button>')+'<button id="ans" class="ghost">看答案</button>';
+    if(mode==='hint')extra='<button id="ans" class="ghost">看答案</button>';
+  }
+  $('stage').innerHTML=`<div class="card">
+<div class="meta"><span class="tag">${UN[it.u]}・第 ${it.n} 句</span><span>${idx+1} / ${L.length}</span></div>
+<p class="tip">${GUIDE[mode]}</p>
+<div class="zh">${esc(it.zh)}</div>
+<div class="en">${enHTML(it)}</div>
+<div class="heard" id="heard"></div>
+<div class="fb" id="fb">${fbHTML()}</div>
+<div class="ctrl">${showListen?sndBtns():''}${micBtn()}</div>
+<div class="nav"><button id="prev" class="ghost">← 上一句</button><span class="yn">${extra}</span><button id="next" class="go">下一句 →</button></div>
+<p class="status" id="status"></p></div>`;
+}
+function renderExam(){
+  const s=$('stage');
+  if(exam.phase==='draw'){
+    s.innerHTML=`<div class="card">
+<div class="meta"><span class="tag">模擬口試</span><span>共 6 題・每題 1 分</span></div>
+<div class="zh" id="drawbox" style="text-align:center;margin-top:28px">抽一個單元</div>
+<p class="tip" style="text-align:center">從 Unit 3、Unit 4、Culture 抽一個單元，考 6 句。<br>看中文，說出英文！每題有 2 次機會。</p>
+<div class="ctrl"><button class="go huge" id="draw">抽籤！</button></div></div>`;
+    return;
+  }
+  const total=exam.sc.reduce((a,b)=>a+(b||0),0);
+  if(exam.phase==='end'){
+    const m=total===6?'滿分！你是口說高手！':total>=4?'很棒！再練一下沒說好的句子。':'多練幾次「跟我唸」和「提示關」，你一定可以！';
+    s.innerHTML=`<div class="card">
+<div class="meta"><span class="tag">模擬口試・${UN[exam.u]}</span><span>成績</span></div>
+<div class="score"><b>${total}</b> <span>/ 6 分</span></div>
+<p class="msg" style="text-align:center">${m}</p>
+<ol class="rev">${exam.order.map((id,k)=>{const it=ALL.find(x=>x.id===id),ok=exam.sc[k]===1;return `<li class="${ok?'yes':'nope'}"><span class="mk">${ok?IC.ok:IC.no}</span><div><div class="re">${esc(it.en)}</div><div class="rz">${esc(it.zh)}</div></div><button class="snd sm" data-sayid="${id}" aria-label="聽發音">${IC.spk}</button></li>`}).join('')}</ol>
+<div class="nav"><span></span><button class="go" id="again">再抽一次</button></div></div>`;
+    return;
+  }
+  const it=cur(),fin=examFinal();
+  s.innerHTML=`<div class="card">
+<div class="meta"><span class="tag">模擬口試・${UN[exam.u]}</span><span>第 ${exam.i+1} / 6 題・得分 ${total}</span></div>
+<div class="zh">${esc(it.zh)}</div>
+<div class="en">${enHTML(it)}</div>
+<div class="heard" id="heard"></div>
+<div class="fb" id="fb">${fbHTML()}</div>
+<div class="ctrl">${fin?sndBtns():micBtn()}</div>
+<div class="nav">${fin?`<span></span><button class="go" id="enext">${exam.i===5?'看成績':'下一題 →'}</button>`:'<span></span><button class="ghost" id="skip">跳過這題（0 分）</button>'}</div>
+<p class="status" id="status"></p></div>`;
+}
+function renderDots(){
+  const d=$('dots');
+  if(mode==='exam'){d.innerHTML='';return}
+  const L=list(),p=prog[mode]||{};
+  const sum=L.reduce((a,x)=>a+(p[x.id]||0),0);
+  d.innerHTML=`<div class="dl">${L.map((x,i)=>`<button class="dot s${p[x.id]||0}${i===idx?' cur':''}" data-i="${i}" aria-label="第 ${i+1} 句">${i+1}</button>`).join('')}</div><p class="total">${MODES.find(m=>m[0]===mode)[1]}星星：${sum} / ${L.length*3}</p>`;
+}
+function render(){
+  $('modes').innerHTML=MODES.map(([k,l])=>`<button data-m="${k}" class="${mode===k?'on':''}">${l}</button>`).join('');
+  $('units').innerHTML=mode==='exam'?'':[['all','全部 18 句'],['u3','Unit 3'],['u4','Unit 4'],['cu','Culture']].map(([k,l])=>`<button class="chip${unit===k?' on':''}" data-u="${k}">${l}</button>`).join('');
+  if(mode==='exam')renderExam();else renderCard();
+  renderDots();setMic();setStatus();
+}
+function resetQ(){stopListen();result=null;peeked=false;hintOn=false;note='';finalT='';partial='';alts=[];noMic=false;micErr=''}
+const newExam=()=>({phase:'draw',u:null,order:[],i:0,sc:[],tr:[]});
+function draw(){
+  const ks=['u3','u4','cu'],pick=ks[Math.floor(Math.random()*3)],b=$('draw');
+  b.disabled=true;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t=0;const steps=reduce?0:15;
+  const tick=()=>{
+    const box=$('drawbox');if(!box)return;
+    if(t<steps){box.textContent=UN[ks[t%3]];t++;setTimeout(tick,60+t*14)}
+    else{box.textContent=UN[pick];setTimeout(()=>{exam={phase:'q',u:pick,order:shuffle(ALL.filter(x=>x.u===pick).map(x=>x.id)),i:0,sc:[],tr:[]};resetQ();render()},reduce?300:900)}
+  };
+  tick();
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const ds=b.dataset;
+  if(ds.m){if(mode!==ds.m){mode=ds.m;idx=0;resetQ();if(mode==='exam')exam=newExam();render()}return}
+  if(ds.u){unit=ds.u;idx=0;resetQ();render();return}
+  if(ds.i){idx=+ds.i;resetQ();render();return}
+  if(ds.sayid){const it=ALL.find(x=>x.id===ds.sayid);if(it)say(it.en,.85);return}
+  switch(b.id){
+    case 'mic':micClick();break;
+    case 'say':say(cur().en,.9);break;
+    case 'slow':say(cur().en,.6);break;
+    case 'prev':{const n=list().length;idx=(idx-1+n)%n;resetQ();render();break}
+    case 'next':{const n=list().length;idx=(idx+1)%n;resetQ();render();break}
+    case 'hintb':hintOn=true;render();break;
+    case 'ans':peeked=true;render();break;
+    case 'skip':stopListen();exam.sc[exam.i]=0;exam.tr[exam.i]=2;noMic=false;note='';render();break;
+    case 'draw':draw();break;
+    case 'enext':exam.i++;resetQ();if(exam.i>=exam.order.length)exam.phase='end';render();break;
+    case 'again':exam=newExam();resetQ();render();break;
+    case 'fs':try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{})}catch(err){}break;
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input,textarea'))return;
+  if(mode!=='exam'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const n=list().length;idx=(idx+(e.key==='ArrowRight'?1:-1)+n)%n;resetQ();render()}
+});
+addEventListener('claude:export',e=>{try{e.detail.setRows('#stage',ALL.map(x=>({'單元':UN[x.u],'句':x.n,'英文':x.en,'中文':x.zh})))}catch(err){}});
+
+const H=window.claude?.hot;
+try{H?.snapshot?.(()=>({unit,mode:mode==='exam'?'learn':mode,idx}))}catch(e){}
+const start=d=>{if(d&&d.mode){unit=d.unit||'all';mode=d.mode;idx=d.idx|0}render()};
+if(H?.ready)H.ready(start);else start(H?.data??{});
+}
+</script>
+</body>
+</html>
